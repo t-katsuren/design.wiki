@@ -29,7 +29,7 @@ Aggregate インターフェイスとIterator インターフェイスを導入�
 
 * Aggregate Interface  
 集合体を操作する為のオブジェクトを提供するインターフェイス。  
-具体的にはIterator インタフェースの実装クラスを返すiterator() というメソッドを定義している。
+Iterator インタフェースの実装クラスを返すiterator() というメソッドを定義している。
 * Iterator Interface  
 集合体を操作する為に必要なメソッドを提供するインターフェイス。  
 次の要素が存在するか判定するhasNext() メソッドと、  
