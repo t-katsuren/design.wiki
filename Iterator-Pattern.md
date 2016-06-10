@@ -11,16 +11,16 @@ Iterator Pattern とは？
 ```java
 AggregationList list = new AggregationList(); //AggregationList：集合体
 
-list.addMethod(objectA);
-list.addMethod(objectB);
-list.addMethod(objectC);
+list.addMethod(AggregationA);
+list.addMethod(AggregationB);
+list.addMethod(AggregationC);
 
 for(int i = 0; i < list.sizeMethod(); i++) {
-    System.out.println(list.getMethod);
+    System.out.println(list.getMethod());
 }
 ```
 
-しかしこれだとAggregationListクラスの実装(sizeMethodやgetMethod)に依存する。  
+しかしこれだとAggregationListクラスの実装(sizeMethod() やgetMethod() )に依存する。  
 AggregationListクラスに変更があった場合、上記コードへも影響が及ぶ。
 
 ではどうするの？
@@ -35,3 +35,35 @@ Aggregate インターフェイスとIterator インターフェイスを導入�
 次の要素が存在するか判定するhasNext() メソッドと、  
 現在注目している要素を取り出すnext() メソッドを定義している。
 
+> ![クラス図](https://github.com/t-katsuren/design/blob/master/src/img/640px-Iterator_UML_class_diagram.svg.png)
+
+[Iterator パターン -wikipedia](https://ja.wikipedia.org/wiki/Iterator_%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3)
+
+先ほどのコードはこうなる
+-----
+```java
+AggregationList list = new AggregationList(); //AggregationList：集合体
+
+list.addMethod(objectA);
+list.addMethod(objectB);
+list.addMethod(objectC);
+
+Iterator it = list.iterate();
+
+while(it.hasNext()) {
+    Aggregation agr = (Aggregation)it.next();
+    System.out.println(agr);
+}
+```
+
+これでAggregationListクラスの実装に依存しなくなった！(while文のとこ)
+
+challenge
+-----
+順方向へのスキャンはわかったけど
+
+* 最後尾から開始して逆方向に進む場合
+* 順方向にも逆方向にも行く場合
+* 番号を指定していきなりそこへジャンプする場合
+
+なんかはどうするの？
