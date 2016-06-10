@@ -56,7 +56,8 @@ while(it.hasNext()) {
 }
 ```
 
-これでAggregationListクラスの実装に依存しなくなった！(while文のとこ)
+これでAggregationListクラスの実装に依存しなくなった！(while文のとこ)  
+※AggregationListIteratorクラスも忘れずに！
 
 challenge
 -----
