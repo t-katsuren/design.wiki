@@ -1,4 +1,4 @@
 Welcome to the design wiki!
-*****
+=====
 
-design pattern で学んだナレッジを蓄積します
+design pattern で学んだナレッジを蓄積しています
