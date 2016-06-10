@@ -1,0 +1,37 @@
+Iterator Pattern とは？
+-----
+> Iterator パターン（イテレータ・パターン）とは、GoF（Gang of Four; 4人のギャングたち）によって定義されたデザインパターンの1つである。コンテナオブジェクトの要素を列挙する手段を独立させることによって、コンテナの内部仕様に依存しない反復子を提供することを目的とする。
+
+[Iterator パターン -wikipedia](https://ja.wikipedia.org/wiki/Iterator_%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3)
+
+どゆこと？
+-----
+ある集合体の要素を取得したい場合、例えばこう書く
+
+```java
+AggregationList list = new AggregationList(); //AggregationList：集合体
+
+list.addMethod(objectA);
+list.addMethod(objectB);
+list.addMethod(objectC);
+
+for(int i = 0; i < list.sizeMethod(); i++) {
+    System.out.println(list.getMethod);
+}
+```
+
+しかしこれだとAggregationListクラスの実装(sizeMethodやgetMethod)に依存する。  
+AggregationListクラスに変更があった場合、上記コードへも影響が及ぶ。
+
+ではどうするの？
+-----
+Aggregate インターフェイスとIterator インターフェイスを導入する。
+
+* Aggregate Interface  
+集合体を操作する為のオブジェクトを提供するインターフェイス。  
+具体的にはIterator インタフェースの実装クラスを返すiterator() というメソッドを定義している。
+* Iterator Interface  
+集合体を操作する為に必要なメソッドを提供するインターフェイス。  
+次の要素が存在するか判定するhasNext() メソッドと、
+現在注目している要素を取り出すnext() メソッドを定義している。
+
