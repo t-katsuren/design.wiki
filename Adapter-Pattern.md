@@ -53,7 +53,7 @@ public class Adapter implements Target {
     }
     @Override
     public void requiredMethod() {
-        adaptee.oldMethod();
+        this.adaptee.oldMethod();
     }
 }
 ```
