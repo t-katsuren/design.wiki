@@ -6,3 +6,36 @@ Adapter Pattern とは？
 
 継承を利用したAdapter
 -----
+継承を利用したAdapterは、利用したいクラスのサブクラスを作成し、そのサブクラスに対して必要なインタフェースを実装することで実現される。
+
+例えばAdapteeクラスとTargetインターフェイスが次のように実装されていたとする
+
+```java
+public class Adaptee {
+    public void oldMethod() {
+        //何かしらの処理
+    }
+}
+```
+
+```java
+public interface Target {
+    public void requiredMethod();
+}
+```
+
+AdapteeクラスがTargetインターフェイスのrequiredMethodを利用したい場合、Adapteeクラスを変更する事なく実現する為にAdapteeクラスのサブクラスを作成し、Targetインターフェイスを実装する。
+
+```java
+public class Adapter extends Adaptee implements Target {
+    public void requiredMethod() {
+        oldMethod(); //とりあえずoldMethodで実装
+    }
+}
+```
+
+利用したいメソッドを持つクラスを拡張し、利用したいメソッドを定義するインタフェースを実装する Adapter を間に挟むことで、両者のインタフェースの違いを吸収している。
+
+> ![クラス図](https://github.com/t-katsuren/design/blob/master/images/640px-Adapter_using_inheritance_UML_class_diagram.svg.png)
+
+[Adapter パターン -wikipedia](https://ja.wikipedia.org/wiki/Adapter_%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3)
