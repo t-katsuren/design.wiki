@@ -28,6 +28,7 @@ AdapteeクラスがTargetインターフェイスのrequiredMethodを利用し�
 
 ```java
 public class Adapter extends Adaptee implements Target {
+    @Override
     public void requiredMethod() {
         oldMethod(); //とりあえずoldMethodで実装
     }
@@ -39,3 +40,28 @@ public class Adapter extends Adaptee implements Target {
 > ![クラス図](https://github.com/t-katsuren/design/blob/master/images/640px-Adapter_using_inheritance_UML_class_diagram.svg.png)
 
 [Adapter パターン -wikipedia](https://ja.wikipedia.org/wiki/Adapter_%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3)
+
+委譲を利用したAdapter
+-----
+委譲を利用したAdapterは、利用したいクラスのインスタンスを生成し、そのインスタンスを他クラスから利用することで実現される。
+
+```java
+public class Adapter implements Target {
+    private Adaptee adaptee;
+    public Adapter() {
+        this.adaptee = new Adaptee();
+    }
+    @Override
+    public void requiredMethod() {
+        adaptee.oldMethod();
+    }
+}
+```
+
+Adapteeクラスがfinalで宣言されている場合や、Targetインターフェイスがインターフェイスでなく抽象クラスだった場合にはこのパターンを使う。(前者→extendsできない、後者→implementsできない)
+
+> ![クラス図](https://github.com/t-katsuren/design/blob/master/images/640px-Adapter_using_delegation_UML_class_diagram.svg.png)
+
+challenge
+-----
+none
