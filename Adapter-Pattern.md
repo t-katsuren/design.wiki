@@ -62,6 +62,8 @@ Adapteeクラスがfinalで宣言されている場合や、Targetインター�
 
 > ![クラス図](https://github.com/t-katsuren/design/blob/master/images/640px-Adapter_using_delegation_UML_class_diagram.svg.png)
 
+[Adapter パターン -wikipedia](https://ja.wikipedia.org/wiki/Adapter_%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3)
+
 challenge
 -----
 none
