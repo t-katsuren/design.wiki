@@ -16,7 +16,7 @@ list.addMethod(AggregationB);
 list.addMethod(AggregationC);
 
 for(int i = 0; i < list.sizeMethod(); i++) {
-    System.out.println(list.getMethod());
+    System.out.println(list.getMethod(i));
 }
 ```
 
