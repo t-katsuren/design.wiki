@@ -37,6 +37,8 @@ public class Adapter extends Adaptee implements Target {
 
 利用したいメソッドを持つクラスを拡張し、利用したいメソッドを定義するインタフェースを実装する Adapter を間に挟むことで、両者のインタフェースの違いを吸収している。
 
+クラス図
+-----
 > ![クラス図](https://github.com/t-katsuren/design/blob/master/images/640px-Adapter_using_inheritance_UML_class_diagram.svg.png)
 
 [Adapter パターン -wikipedia](https://ja.wikipedia.org/wiki/Adapter_%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3)
