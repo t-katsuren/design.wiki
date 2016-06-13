@@ -37,7 +37,7 @@ Iterator インタフェースの実装クラスを返すiterator() というメ
 
 クラス図
 -----
-> ![クラス図](https://github.com/t-katsuren/design/blob/master/images/640px-Iterator_UML_class_diagram.svg.png)
+> ![クラス図](https://github.com/t-katsuren/design/blob/master/images/iterator/640px-Iterator_UML_class_diagram.svg.png)
 
 [Iterator パターン -wikipedia](https://ja.wikipedia.org/wiki/Iterator_%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3)
 
