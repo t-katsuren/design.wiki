@@ -56,5 +56,127 @@ class B {
 インスタンスを生成する専用のクラス(工場)を作ればいい。
 
 ```java
-
+public abstract class Product {
+    public abstract void someMethod();
+}
 ```
+
+```java
+public class ConcreteProduct extends Product {
+    @Override
+    public void someMethod() {
+        //何かしらの処理
+    }
+}
+```
+
+```java
+public abstract class Creater {
+    protected abstract Product factoryMethod();
+    public Product create() {
+        return factoryMethod();
+    }
+}
+```
+
+```java
+public class ConcreteCreater implements Creater {
+    @Override
+    protected Product factoryMethod() {
+        //何かしらの処理
+    }
+}
+```
+
+抽象クラスであるCreaterクラスがインスタンス生成のインターフェイスを提供し、実際のインスタンス生成はサブクラスであるConcreteCreaterクラスで実装する。
+
+Mainはこう
+
+```java
+public static void main(String[] args) {
+    Creater c = new ConcreteCreater();
+    Product p = c.create();
+    p.someMethod();
+}
+```
+
+利用したいメソッドを持つConcreteCreaterクラスの実装にまったく依存しないコードの出来上がり！
+
+クラス図
+-----
+> ![クラス図](https://github.com/t-katsuren/design/blob/master/images/factory_method/640px-Factory_Method_UML_class_diagram.svg.png)
+
+[Factory Method パターン -wikipedia](https://ja.wikipedia.org/wiki/Factory_Method_%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3)
+
+自分で考えてみた
+-----
+
+```java
+public abstract class Rider {
+    public abstract void kick();
+}
+```
+
+```java
+public class KamenRider extends Rider {
+    private String name;
+    KamenRider(String name) {
+        this.name = name;
+        System.out.println("仮面ライダー" + this.name + "誕生！");
+    }
+    @Override
+    public void kick() {
+        System.out.println(this.name + "キック！！！");
+    }
+    public String getName() {
+        return this.name;
+    }
+}
+```
+
+```java
+public abstract class RiderFactory {
+    protected abstract Rider createRider(String name);
+    public Rider create(String name) {
+        return createRider(name);
+    }
+}
+```
+
+```java
+public class KamenRiderFactory extends RiderFactory {
+    @Override
+    protected Rider createRider(String name) {
+        return new KamenRider(name);
+    }
+}
+```
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        RiderFactory rf = new KamenRiderFactory();
+        Rider no1 = rf.create("1号");
+        Rider ghost = rf.create("ゴースト");
+        Rider drive = rf.create("ドライブ");
+        no1.kick();
+        ghost.kick();
+        drive.kick();
+    }
+}
+```
+
+実行結果
+```
+仮面ライダー1号誕生！
+仮面ライダーゴースト誕生！
+仮面ライダードライブ誕生！
+1号キック！！！
+ゴーストキック！！！
+ドライブキック！！！
+```
+
+Point
+-----
+* ConcreteProductのコンストラクタはpublicにしない。いろんな所でnewできるとFactoryを作った意味がない。
+* Creater⇔ConcreteCreaterの関係はTemplate Method パターンを利用する。
