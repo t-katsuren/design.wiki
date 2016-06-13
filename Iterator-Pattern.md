@@ -35,6 +35,8 @@ Iterator インタフェースの実装クラスを返すiterator() というメ
 次の要素が存在するか判定するhasNext() メソッドと、  
 現在注目している要素を取り出すnext() メソッドを定義している。
 
+クラス図
+-----
 > ![クラス図](https://github.com/t-katsuren/design/blob/master/images/640px-Iterator_UML_class_diagram.svg.png)
 
 [Iterator パターン -wikipedia](https://ja.wikipedia.org/wiki/Iterator_%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3)
