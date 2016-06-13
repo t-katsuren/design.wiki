@@ -62,6 +62,8 @@ public class Adapter implements Target {
 
 Adapteeクラスがfinalで宣言されている(extends出来ない)場合や、Targetインターフェイスがインターフェイスでなく抽象クラスだった(implements出来ない)場合にはこのパターンを使う。
 
+クラス図
+-----
 > ![クラス図](https://github.com/t-katsuren/design/blob/master/images/640px-Adapter_using_delegation_UML_class_diagram.svg.png)
 
 [Adapter パターン -wikipedia](https://ja.wikipedia.org/wiki/Adapter_%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3)
