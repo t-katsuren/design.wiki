@@ -4,6 +4,10 @@ Singleton Pattern とは？
 
 [Singleton パターン - wikipedia -](https://ja.wikipedia.org/wiki/Singleton_%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3)
 
+クラス図
+-----
+> ![クラス図](https://github.com/t-katsuren/design/blob/master/images/singleton/220px-Singleton_UML_class_diagram.svg.png)
+
 サンプル
 -----
 
