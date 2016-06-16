@@ -75,6 +75,7 @@ points
 * もしコピー対象のクラスがCloneableインターフェイスを実装していなかった場合、clone() メソッドを呼び出すと例外CloneNotSupportedExceptionが発生する。
 * Cloneableインターフェイスの実態はからっぽ。マーカーインターフェイスである。
 * sampleのMainクラスでp1, p2オブジェクトの生成で何回も "new" しているのと変わらないじゃ？と思うが、"new" する際のプロセスが長い処理だった場合などはこのパターンを利用した方がいい。長い処理が"new ConcreteProduct()"の一回ですむ為。
+* sampleではcreateClone() メソッドをConcreteCloneクラス内で実装したが、Productインターフェイスを抽象クラスにし、その中で実装してもOK。Productクラスを継承するサブクラスが多い場合に有効。
 
 challenge
 -----
