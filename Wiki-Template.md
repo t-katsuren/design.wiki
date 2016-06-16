@@ -10,7 +10,7 @@
 結果
 -----
 
-Points
+points
 -----
 
 challenge
