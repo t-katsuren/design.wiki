@@ -52,6 +52,21 @@ public class Manager {
     }
 }
 ```
+```java
+public class Main {
+    public static void main(String[] args) {
+        Manager manager = new Manager();
+        ConcreteProduct concreteProduct = new ConcreteProduct();
+        manager.register("concreteProduct", concreteProduct);
+
+        Product p1 = manager.create("concreteProduct");
+        Product p2 = manager.create("concreteProduct");
+                           ・
+                           ・
+                           ・
+    }
+}
+```
 
 points
 -----
