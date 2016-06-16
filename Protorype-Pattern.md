@@ -74,6 +74,7 @@ points
 * コピー対象となるクラスは直接、間接問わずjava.lang.Cloneableインターフェイスを実装する必要がある。
 * もしコピー対象のクラスがCloneableインターフェイスを実装していなかった場合、clone() メソッドを呼び出すと例外CloneNotSupportedExceptionが発生する。
 * Cloneableインターフェイスの実態はからっぽ。マーカーインターフェイスである。
+* sampleのMainクラスでp1, p2オブジェクトの生成で何回も "new" しているのと変わらないじゃ？と思うが、"new" する際のプロセスが長い処理だった場合などはこのパターンを利用した方がいい。長い処理が"new ConcreteProduct()"の一回ですむ為。
 
 challenge
 -----
